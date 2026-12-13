@@ -1,0 +1,33 @@
+# Phase 5 Level 3 "Service with no endpoints". Pods are fine; the Service isn't.
+#   kubectl -n practice port-forward svc/broken-web 8080:80   # fails or hangs
+# Diagnose using only: kubectl get endpoints / get endpointslices / describe svc / get pods --show-labels
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-web
+  namespace: practice
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: broken-web
+  namespace: practice
+spec:
+  selector:
+    app: webapp
+  ports:
+    - port: 80
+      targetPort: 80

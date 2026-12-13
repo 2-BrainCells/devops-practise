@@ -1,0 +1,19 @@
+# Phase 5, session 6 (1 of 3). kubectl apply -f, then: get pods, describe, fix.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-imagepull
+  namespace: practice
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: broken-imagepull }
+  template:
+    metadata:
+      labels: { app: broken-imagepull }
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.999-does-not-exist
+          ports:
+            - containerPort: 80

@@ -1,0 +1,18 @@
+# Phase 5, session 6 (2 of 3). Watch the RESTARTS column climb, then find out why.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-crashloop
+  namespace: practice
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: broken-crashloop }
+  template:
+    metadata:
+      labels: { app: broken-crashloop }
+    spec:
+      containers:
+        - name: worker
+          image: busybox:1.36
+          command: ["sh", "-c", "echo starting worker; echo reading /config/settings.ini; cat /config/settings.ini || exit 3"]

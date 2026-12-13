@@ -1,0 +1,11 @@
+# Broken on purpose (3 of 3). This one doesn't exit; it just can't be reached.
+#   docker build -f Dockerfile.localhost -t broken:localhost .
+#   docker run -d --name b3 -p 8000:8000 broken:localhost
+#   docker ps           # Up!
+#   curl localhost:8000 # ...but this fails. Why?
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir fastapi==0.168.0 uvicorn==0.54.0
+COPY app.py .
+ENV DATABASE_NAME=demo HOST=127.0.0.1
+CMD ["python", "app.py"]

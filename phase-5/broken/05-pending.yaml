@@ -1,0 +1,14 @@
+# Phase 5 Level 3 "Stuck Pending". The pod never starts. Read the scheduler's reason.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: broken-pending
+  namespace: practice
+spec:
+  containers:
+    - name: big
+      image: nginx:alpine
+      resources:
+        requests:
+          cpu: "64"
+          memory: 256Gi

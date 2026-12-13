@@ -1,0 +1,9 @@
+# Broken on purpose (2 of 3). Build and run:
+#   docker build -f Dockerfile.missing-env -t broken:env .
+#   docker run --name b2 -p 8000:8000 broken:env
+#   docker ps -a    # Exited (1). Why?
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir fastapi==0.168.0 uvicorn==0.54.0
+COPY app.py .
+CMD ["python", "app.py"]

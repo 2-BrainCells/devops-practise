@@ -1,0 +1,21 @@
+# Phase 5, session 6 (3 of 3). It starts, then dies. What killed it?
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-oom
+  namespace: practice
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: broken-oom }
+  template:
+    metadata:
+      labels: { app: broken-oom }
+    spec:
+      containers:
+        - name: cache
+          image: python:3.12-slim
+          command: ["python", "-c", "import time; data = bytearray(200 * 1024 * 1024); print('loaded cache', flush=True); time.sleep(3600)"]
+          resources:
+            requests: { memory: 32Mi, cpu: 50m }
+            limits: { memory: 64Mi, cpu: 200m }

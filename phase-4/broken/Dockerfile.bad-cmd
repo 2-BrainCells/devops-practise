@@ -1,0 +1,9 @@
+# Broken on purpose (1 of 3). Build and run:
+#   docker build -f Dockerfile.bad-cmd -t broken:cmd .
+#   docker run --name b1 -p 8000:8000 -e DATABASE_NAME=demo broken:cmd
+#   docker ps -a    # Exited. Why?
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir fastapi==0.168.0 uvicorn==0.54.0
+COPY app.py .
+CMD ["pyhton", "app.py"]

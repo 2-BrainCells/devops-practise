@@ -1,0 +1,15 @@
+# Phase 4 Level 3 "Can't reach the other container".
+# Copy this file into your hello-ops repo root (build: . is relative to this file), then:
+#   docker compose -f compose-localhost.yml up -d --build
+#   curl localhost:8000/        # "visits": null  ->  Redis isn't being reached
+#   docker compose -f compose-localhost.yml logs hello-ops | grep redis
+# Fix the one wrong value, then explain why it was wrong.
+services:
+  hello-ops:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      REDIS_URL: redis://localhost:6379/0
+    depends_on: [redis]
+  redis:
+    image: redis:7-alpine
